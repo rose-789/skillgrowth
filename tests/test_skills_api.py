@@ -125,6 +125,16 @@ def test_import_csv_creates_skills_and_dedupes_existing(client):
     assert names == ["AWS", "Python"]
 
 
+def test_import_csv_rejects_non_utf8_without_importing_any_rows(client):
+    csv_content = "name,category\nPython,Language\nテスト,言語\n".encode("cp932")
+    files = {"file": ("skills.csv", csv_content, "text/csv")}
+    resp = client.post("/api/skills/import-csv", files=files)
+
+    assert resp.status_code == 400
+    assert "UTF-8" in resp.json()["detail"]
+    assert client.get("/api/skills").json() == []
+
+
 def test_export_csv_empty_list_has_header(client):
     response = client.get("/api/skills/export-csv")
 
