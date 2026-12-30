@@ -135,7 +135,13 @@ def export_skills_csv(session: Session = Depends(get_session)) -> Response:
 
 @router.post("/import-csv")
 def import_skills_csv(file: UploadFile = File(...), session: Session = Depends(get_session)) -> CsvImportResult:
-    raw = file.file.read().decode("utf-8-sig")
+    try:
+        raw = file.file.read().decode("utf-8-sig")
+    except UnicodeDecodeError as exc:
+        raise HTTPException(
+            status_code=400, detail="CSV file must be UTF-8 encoded. In Excel, save it as 'CSV UTF-8'."
+        ) from exc
+
     reader = csv.DictReader(io.StringIO(raw))
 
     imported: list[Skill] = []
