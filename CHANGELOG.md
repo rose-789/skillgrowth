@@ -25,6 +25,11 @@ commit as the change, moved into a dated section when a release is cut).
 - Add unit tests for API error and extraction warning toasts, including
   the Settings link.
 
+### Fixed
+
+- If a skills CSV contains invalid UTF-8, the import error now explains
+  how to save the file as CSV UTF-8 in Excel.
+
 ## [0.8.1] - 2026-12-27
 
 ### Security
