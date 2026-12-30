@@ -175,8 +175,8 @@ a blog post, anything worth not losing track of.
   reflection, not a restriction (nothing about the skill itself changes).
 - **Add a skill directly** by name/category, for skills you know you have
   but haven't produced activity for yet.
-- **Import CSV** — bulk-add skills from a `name,category` CSV file
-  (`category` column optional).
+- **Import CSV** — bulk-add skills from a UTF-8 `name,category` CSV file
+  (`category` column optional). In Excel, save the file as **CSV UTF-8**.
 - Both paths are deduplicated case-insensitively against existing skills.
 - **Export CSV** downloads the full list as `skills.csv`. It contains just the
   `name,category` columns, ready to open in a spreadsheet or import into

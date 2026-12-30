@@ -618,8 +618,9 @@ free text to extract from.
 
 `GET /api/skills/export-csv` reads just the name and category of each skill
 in the same order as the Skills page. It returns `skills.csv` as a UTF-8
-attachment with a byte order mark for spreadsheets. The importer already
-decodes `utf-8-sig`, so the same file works for re-import. Cells starting
+attachment with a byte order mark for spreadsheets. The importer decodes
+the entire file as UTF-8 with or without a byte order mark (`utf-8-sig`).
+Invalid UTF-8 returns HTTP 400 before any rows are written. Cells starting
 with `=`, `+`, `-`, `@`, tab or carriage return are prefixed with `'` to
 stop spreadsheets evaluating them as formulas (CSV injection);
 `POST /api/skills/import-csv` strips a `'` only when it is followed by one
